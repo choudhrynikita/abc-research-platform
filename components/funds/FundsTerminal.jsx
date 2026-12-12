@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import TerminalRefreshBar from "../TerminalRefreshBar";
 import { fetchDashboardJson } from "../terminal-fetch";
 import TradePlanCard from "../desk/TradePlanCard";
+import CoverageDrawer from "../desk/CoverageDrawer";
 
 function fmt(v, d = 2) {
   if (v == null || Number.isNaN(Number(v))) return "—";
@@ -166,7 +167,6 @@ export default function FundsTerminal() {
   const etfs = data?.etfs || [];
   const featured = data?.featured || [];
   const summary = data?.executiveSummary;
-  const metrics = data?.analystMetrics;
   const playbook = data?.strategies || [];
   const kindFilter = tab === "etf" || tab === "playbook" || tab === "funds" ? null : tab;
   const filteredFeatured = useMemo(() => {
@@ -219,11 +219,17 @@ export default function FundsTerminal() {
             <span className="data-pill">NAV {summary?.navDate || "—"}</span>
           </div>
         </div>
-        {metrics ? (
-          <p className="panel-sub">
-            TER {metrics.expenseRatio} · Tracking error {metrics.trackingError} · CAGR 1Y/3Y/5Y {metrics.rollingCagr?.y1}/{metrics.rollingCagr?.y3}/{metrics.rollingCagr?.y5} · Max drawdown {metrics.maxDrawdown} · Sharpe {metrics.sharpe}. {metrics.reason}
-          </p>
-        ) : null}
+        <CoverageDrawer
+          items={[
+            { label: "Expense ratio (TER)", missing: true },
+            { label: "Tracking error", missing: true },
+            { label: "Rolling 1Y CAGR", missing: true },
+            { label: "Rolling 3Y CAGR", missing: true },
+            { label: "Rolling 5Y CAGR", missing: true },
+            { label: "Max drawdown", missing: true },
+            { label: "Sharpe ratio", missing: true },
+          ]}
+        />
         <div className="strategy-exec-grid">
           <div>
             <small>Nifty BeES</small>

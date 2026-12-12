@@ -16,10 +16,10 @@ import { volumeChartOptions } from "@/lib/chart-setup";
 const YAHOO_NOT_SUPPLIED = "Not supplied by Yahoo Finance";
 
 const RANGES = [
+  { value: "1mo", label: "1M" },
   { value: "3mo", label: "3M" },
   { value: "6mo", label: "6M" },
   { value: "1y", label: "1Y" },
-  { value: "2y", label: "2Y" },
   { value: "5y", label: "5Y" },
 ];
 

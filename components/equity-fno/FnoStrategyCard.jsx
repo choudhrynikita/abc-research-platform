@@ -3,6 +3,7 @@
 import { useState } from "react";
 import PayoffChart from "../nifty-strategy/PayoffChart";
 import StrategyDossierPanel from "../StrategyDossierPanel";
+import CoverageDrawer from "../desk/CoverageDrawer";
 import {
   formatTradeBadge,
   formatTradeLine,
@@ -216,10 +217,14 @@ export default function FnoStrategyCard({ strategy, selected, onSelect }) {
           }
         />
       </div>
-      <p className="panel-sub">
-        NSE lot {ps.lotSize != null ? ps.lotSize : "Unavailable"} · SPAN + exposure margin: Unavailable · IV percentile: {strategy.ivPercentile ?? "Unavailable"}
-        {strategy.chainStale ? " · STALE CHAIN" : ""}
-      </p>
+      {strategy.chainStale ? <p className="stale-banner">STALE CHAIN. Live scoring is off until a fresh NSE chain is fetched.</p> : null}
+      <CoverageDrawer
+        items={[
+          { label: "NSE lot", missing: ps.lotSize == null },
+          { label: "SPAN + exposure margin", missing: true },
+          { label: "IV percentile", missing: strategy.ivPercentile == null },
+        ]}
+      />
 
       <div className="confidence-gauge">
         <div className="gauge-head">

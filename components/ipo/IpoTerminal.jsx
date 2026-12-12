@@ -72,9 +72,13 @@ export default function IpoTerminal() {
 
   if (loading) {
     return (
-      <div className="terminal-loading">
-        <div className="terminal-spinner" />
-        <p>Fetching verified IPO data from NSE…</p>
+      <div className="ipo-terminal" aria-busy="true" aria-live="polite">
+        <div className="skeleton-card" />
+        <div className="ipo-card-list">
+          <div className="skeleton-card" />
+          <div className="skeleton-card" />
+          <div className="skeleton-card" />
+        </div>
       </div>
     );
   }

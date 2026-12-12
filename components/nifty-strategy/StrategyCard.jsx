@@ -3,6 +3,7 @@
 import { useState } from "react";
 import PayoffChart from "./PayoffChart";
 import StrategyDossierPanel from "../StrategyDossierPanel";
+import CoverageDrawer from "../desk/CoverageDrawer";
 import {
   formatTradeBadge,
   formatTradeLine,
@@ -298,10 +299,14 @@ export default function StrategyCard({ strategy, marketContext, selected, onSele
           value={formatRr(strategy)}
         />
       </div>
-      <p className="panel-sub">
-        NSE lot {lot != null ? lot : "Unavailable"} · SPAN + exposure margin: Unavailable · IV percentile: {strategy.ivPercentile ?? "Unavailable"}
-        {strategy.chainStale ? " · STALE CHAIN" : ""}
-      </p>
+      {strategy.chainStale ? <p className="stale-banner">STALE CHAIN. PCR, max pain and Greeks on this card are the last stored book.</p> : null}
+      <CoverageDrawer
+        items={[
+          { label: "NSE lot", missing: lot == null },
+          { label: "SPAN + exposure margin", missing: true },
+          { label: "IV percentile", missing: strategy.ivPercentile == null },
+        ]}
+      />
 
       <PositioningStrip pos={strategy.positioning} />
 
