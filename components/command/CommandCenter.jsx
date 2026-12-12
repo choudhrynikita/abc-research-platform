@@ -237,8 +237,10 @@ export default function CommandCenter() {
       </section>
 
       <section className="glass-card desk-panel">
-        <h3>Cash position size</h3>
-        <p className="panel-sub">Whole shares. Delivery uses Zerodha's NSE cash card, including ₹15.34 DP. Slippage is an assumption, default 5 bps each way.</p>
+        <h3>Position size</h3>
+        <p className="panel-sub">
+          This does not place an order. It counts whole shares that fit your rupee caps after Zerodha's cash charges. The figures in the boxes are an example. Replace them with your entry, stop, and target.
+        </p>
         <form className="command-form" onSubmit={sizePosition}>
           <label>Product
             <select value={form.product} onChange={(event) => setField("product", event.target.value)}>
@@ -246,19 +248,33 @@ export default function CommandCenter() {
               <option value="intraday">Intraday</option>
             </select>
           </label>
-          <label>Entry<input value={form.entry} onChange={(event) => setField("entry", event.target.value)} inputMode="decimal" /></label>
-          <label>Stop<input value={form.stop} onChange={(event) => setField("stop", event.target.value)} inputMode="decimal" /></label>
-          <label>Target<input value={form.target} onChange={(event) => setField("target", event.target.value)} inputMode="decimal" /></label>
-          <label>Max position ₹<input value={form.maxPosition} onChange={(event) => setField("maxPosition", event.target.value)} inputMode="decimal" /></label>
-          <label>Max risk ₹<input value={form.maxRisk} onChange={(event) => setField("maxRisk", event.target.value)} inputMode="decimal" /></label>
-          <label>2% gap cap ₹<input value={form.maxGapLoss} onChange={(event) => setField("maxGapLoss", event.target.value)} inputMode="decimal" /></label>
-          <label>Slippage bps<input value={form.slippageBps} onChange={(event) => setField("slippageBps", event.target.value)} inputMode="decimal" /></label>
-          <button className="btn btn-primary" type="submit" disabled={sizing}>{sizing ? "Sizing…" : "Size the trade"}</button>
+          <label>Entry
+            <input value={form.entry} onChange={(event) => setField("entry", event.target.value)} inputMode="decimal" />
+          </label>
+          <label>Stop
+            <input value={form.stop} onChange={(event) => setField("stop", event.target.value)} inputMode="decimal" />
+          </label>
+          <label>Target
+            <input value={form.target} onChange={(event) => setField("target", event.target.value)} inputMode="decimal" />
+          </label>
+          <label>Max position, ₹
+            <input value={form.maxPosition} onChange={(event) => setField("maxPosition", event.target.value)} inputMode="decimal" />
+          </label>
+          <label>Max risk, ₹
+            <input value={form.maxRisk} onChange={(event) => setField("maxRisk", event.target.value)} inputMode="decimal" />
+          </label>
+          <label>2% gap cap, ₹
+            <input value={form.maxGapLoss} onChange={(event) => setField("maxGapLoss", event.target.value)} inputMode="decimal" />
+          </label>
+          <label>Slippage, bps
+            <input value={form.slippageBps} onChange={(event) => setField("slippageBps", event.target.value)} inputMode="decimal" />
+          </label>
+          <button className="btn btn-primary span-2" type="submit" disabled={sizing}>{sizing ? "Sizing…" : "Size the trade"}</button>
         </form>
         {size && (
           <div className="command-size">
             <p>{size.available ? `${size.shares} shares · notional ₹${size.notional}` : "No size"}</p>
-            <p>Net R:R {size.netRR ?? "—"} · {size.clearsMinRR ? "clears 2:1 after costs" : "does not clear 2:1 after costs"}</p>
+            <p>Net reward to risk {size.netRR ?? "—"} · {size.clearsMinRR ? "clears 2:1 after costs" : "does not clear 2:1 after costs"}</p>
             {size.reasons?.map((reason) => <p key={reason}>{reason}</p>)}
           </div>
         )}
