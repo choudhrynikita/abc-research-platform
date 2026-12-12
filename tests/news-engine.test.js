@@ -18,6 +18,8 @@ describe("isMarketNews", () => {
       isMarketNews({ title: "Larry Fink Says Oil Could Be Cut in Half", publisher: "24/7 Wall St." }),
       false
     );
+    assert.equal(isMarketNews({ title: "ABC Ltd IPO GMP today jumps before listing" }), false);
+    assert.equal(isMarketNews({ title: "NSE IPO subscription book crosses 2x" }), true);
   });
 });
 

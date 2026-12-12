@@ -21,7 +21,7 @@ function readStoredTheme() {
 }
 
 const TITLES = {
-  "/nifty500": "Top 50 Stocks to Buy",
+  "/nifty500": "Top 50 Multi-Factor Screen",
   "/news": "Market News Desk",
   "/fiidii": "FII & DII Intelligence",
   "/research": "AI Research Engine",
@@ -184,7 +184,7 @@ export default function TopBar({ pathname, onMenuToggle, sidebarOpen, onOpenCopi
           aria-label="Open AI Research Copilot"
         >
           <span className="theme-label-full">AI Copilot</span>
-          <span className="theme-label-short">AI</span>
+          <span className="theme-label-short">Ask AI</span>
         </button>
         <button
           className={`btn btn-ghost btn-sm theme-toggle ${theme === "dark" ? "theme-toggle-dark" : "theme-toggle-light"}`}
