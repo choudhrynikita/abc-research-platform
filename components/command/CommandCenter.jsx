@@ -48,18 +48,6 @@ export default function CommandCenter() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [form, setForm] = useState({
-    product: "delivery",
-    entry: "250",
-    stop: "240",
-    target: "280",
-    maxPosition: "10000",
-    maxRisk: "500",
-    maxGapLoss: "1000",
-    slippageBps: "5",
-  });
-  const [size, setSize] = useState(null);
-  const [sizing, setSizing] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -79,36 +67,6 @@ export default function CommandCenter() {
   useEffect(() => {
     load();
   }, [load]);
-
-  async function sizePosition(event) {
-    event.preventDefault();
-    setSizing(true);
-    try {
-      const response = await fetch("/api/cash/size", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          product: form.product,
-          entry: Number(form.entry),
-          stop: Number(form.stop),
-          target: Number(form.target),
-          maxPosition: Number(form.maxPosition),
-          maxRisk: Number(form.maxRisk),
-          maxGapLoss: Number(form.maxGapLoss),
-          slippageBps: Number(form.slippageBps),
-        }),
-      });
-      setSize(await response.json());
-    } catch (err) {
-      setSize({ available: false, reasons: [err.message] });
-    } finally {
-      setSizing(false);
-    }
-  }
-
-  function setField(name, value) {
-    setForm((current) => ({ ...current, [name]: value }));
-  }
 
   if (loading) {
     return (
@@ -233,50 +191,6 @@ export default function CommandCenter() {
           </ul>
         ) : (
           <p className="panel-sub">{data.news?.reason || "No verified headlines."}</p>
-        )}
-      </section>
-
-      <section className="glass-card desk-panel">
-        <h3>Position size</h3>
-        <p className="panel-sub">
-          This does not place an order. It counts whole shares that fit your rupee caps after Zerodha's cash charges. The figures in the boxes are an example. Replace them with your entry, stop, and target.
-        </p>
-        <form className="command-form" onSubmit={sizePosition}>
-          <label>Product
-            <select value={form.product} onChange={(event) => setField("product", event.target.value)}>
-              <option value="delivery">Delivery</option>
-              <option value="intraday">Intraday</option>
-            </select>
-          </label>
-          <label>Entry
-            <input value={form.entry} onChange={(event) => setField("entry", event.target.value)} inputMode="decimal" />
-          </label>
-          <label>Stop
-            <input value={form.stop} onChange={(event) => setField("stop", event.target.value)} inputMode="decimal" />
-          </label>
-          <label>Target
-            <input value={form.target} onChange={(event) => setField("target", event.target.value)} inputMode="decimal" />
-          </label>
-          <label>Max position, ₹
-            <input value={form.maxPosition} onChange={(event) => setField("maxPosition", event.target.value)} inputMode="decimal" />
-          </label>
-          <label>Max risk, ₹
-            <input value={form.maxRisk} onChange={(event) => setField("maxRisk", event.target.value)} inputMode="decimal" />
-          </label>
-          <label>2% gap cap, ₹
-            <input value={form.maxGapLoss} onChange={(event) => setField("maxGapLoss", event.target.value)} inputMode="decimal" />
-          </label>
-          <label>Slippage, bps
-            <input value={form.slippageBps} onChange={(event) => setField("slippageBps", event.target.value)} inputMode="decimal" />
-          </label>
-          <button className="btn btn-primary span-2" type="submit" disabled={sizing}>{sizing ? "Sizing…" : "Size the trade"}</button>
-        </form>
-        {size && (
-          <div className="command-size">
-            <p>{size.available ? `${size.shares} shares · notional ₹${size.notional}` : "No size"}</p>
-            <p>Net reward to risk {size.netRR ?? "—"} · {size.clearsMinRR ? "clears 2:1 after costs" : "does not clear 2:1 after costs"}</p>
-            {size.reasons?.map((reason) => <p key={reason}>{reason}</p>)}
-          </div>
         )}
       </section>
     </div>
