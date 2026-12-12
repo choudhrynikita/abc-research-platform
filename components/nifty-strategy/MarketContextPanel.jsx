@@ -24,8 +24,8 @@ export default function MarketContextPanel({ context, chainStatus }) {
     <section className="strategy-context glass-card">
       <div className="context-head">
         <h3>Market Context</h3>
-        <span className={`data-pill${chainStatus?.verified ? "" : " cached"}`}>
-          {chainStatus?.verified ? "NSE Chain Verified" : "Last-close map"}
+        <span className={`data-pill${chainStatus?.stale ? " cached" : chainStatus?.verified ? "" : " cached"}`}>
+          {chainStatus?.stale ? "STALE CHAIN" : chainStatus?.verified ? "NSE Chain Verified" : "Last-close map"}
         </span>
       </div>
 
@@ -40,8 +40,16 @@ export default function MarketContextPanel({ context, chainStatus }) {
           value={context.indiaVix?.value != null ? context.indiaVix.value.toFixed(2) : null}
           sub={context.indiaVix?.trend}
         />
-        <Metric label="Put–Call Ratio" value={context.putCallRatio} />
-        <Metric label="Max Pain" value={fmtPx(context.maxPain)} />
+        <Metric
+          label={chainStatus?.stale ? "Put–Call Ratio · STALE CHAIN" : "Put–Call Ratio"}
+          value={context.putCallRatio}
+          sub={chainStatus?.stale ? (chainStatus.fetchedAt ? `${new Date(chainStatus.fetchedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST` : "Last stored chain") : undefined}
+        />
+        <Metric
+          label={chainStatus?.stale ? "Max Pain · STALE CHAIN" : "Max Pain"}
+          value={fmtPx(context.maxPain)}
+          sub={chainStatus?.stale ? "Not a live book" : undefined}
+        />
         <Metric label="Highest Call OI" value={context.highestCallOi?.toLocaleString("en-IN")} />
         <Metric label="Highest Put OI" value={context.highestPutOi?.toLocaleString("en-IN")} />
         <Metric

@@ -110,6 +110,9 @@ export default function CommoditiesTerminal() {
         disabled={loading}
       />
 
+      <section className="stale-banner" role="note">
+        {data?.basisCaveat || "INR-converted global futures are indicative proxies and are not the tradable MCX contract. Customs duty, 3% GST and the local MCX basis are not in that conversion."}
+      </section>
       <section className="strategy-exec glass-card">
         <div className="exec-head">
           <div>

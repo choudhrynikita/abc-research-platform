@@ -17,6 +17,7 @@ export default function IpoTerminal() {
   const [detail, setDetail] = useState(null);
   const [selected, setSelected] = useState(null);
   const [tab, setTab] = useState("open");
+  const [book, setBook] = useState("all");
   const [error, setError] = useState(null);
   const [lastVerifiedAt, setLastVerifiedAt] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -94,7 +95,8 @@ export default function IpoTerminal() {
   }
 
   const counts = dashboard?.counts || {};
-  const list = dashboard?.sections?.[tab] || [];
+  const rawList = dashboard?.sections?.[tab] || [];
+  const list = book === "all" ? rawList : rawList.filter((ipo) => String(ipo.ipoType || "").toLowerCase() === book);
 
   return (
     <div className="ipo-terminal">
@@ -133,6 +135,22 @@ export default function IpoTerminal() {
                 onClick={() => setTab(t.id)}
               >
                 {t.label} ({counts[t.id] ?? 0})
+              </button>
+            ))}
+          </div>
+          <div className="ipo-tabs" role="group" aria-label="Mainboard or SME">
+            {[
+              ["all", "All books"],
+              ["mainboard", "Mainboard"],
+              ["sme", "SME"],
+            ].map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                className={`chip${book === id ? " active" : ""}`}
+                onClick={() => setBook(id)}
+              >
+                {label}
               </button>
             ))}
           </div>

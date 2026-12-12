@@ -144,6 +144,9 @@ export default function Nifty500Dashboard() {
           {data?.universe && (
             <p className="universe-note" role="status">
               Screened {data.universe.screened ?? "—"} / {data.universe.totalConstituents ?? "—"}
+              {data.universe.passedLiquidity != null
+                ? ` · liquidity ${data.universe.passedLiquidity} / ${data.universe.totalConstituents ?? "—"}`
+                : ""}
               {data.universe.screenMode === "fast"
                 ? ". Fast mode is on, so the rest of the book is excluded from this ranking."
                 : "."}

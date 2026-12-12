@@ -33,7 +33,7 @@ function ExecutiveSummary({ summary, refreshedAt, marketStatus }) {
             {isLive ? "Live Session" : marketStatus?.strategyStateLabel || "Planning"}
           </span>
           <span className={`data-pill${summary.chainsStale > 0 ? " cached" : ""}`}>
-            {summary.chainsVerified}/{summary.universeSize} Chains
+            {summary.chainsStale > 0 ? `STALE CHAIN · ${summary.chainsStale}` : `${summary.chainsVerified}/${summary.universeSize} Chains`}
           </span>
           <span className="data-pill">
             {summary.strategiesTotal ?? 0} Ranked
@@ -50,7 +50,8 @@ function ExecutiveSummary({ summary, refreshedAt, marketStatus }) {
         <div><small>Leading Sector</small><strong>{summary.topSector ?? "—"}</strong></div>
         <div><small>Universe</small><strong>{summary.universeSize ?? "—"} stocks</strong></div>
       </div>
-      <p className="strategy-meta">Updated {refreshedAt ? new Date(refreshedAt).toLocaleString() : "—"}</p>
+      {summary.chainWarning ? <p className="stale-banner">{summary.chainWarning}</p> : null}
+      <p className="strategy-meta">Updated {refreshedAt ? new Date(refreshedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) : "—"} IST</p>
     </section>
   );
 }

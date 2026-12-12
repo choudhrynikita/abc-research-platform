@@ -216,6 +216,10 @@ export default function FnoStrategyCard({ strategy, selected, onSelect }) {
           }
         />
       </div>
+      <p className="panel-sub">
+        NSE lot {ps.lotSize != null ? ps.lotSize : "Unavailable"} · SPAN + exposure margin: Unavailable · IV percentile: {strategy.ivPercentile ?? "Unavailable"}
+        {strategy.chainStale ? " · STALE CHAIN" : ""}
+      </p>
 
       <div className="confidence-gauge">
         <div className="gauge-head">

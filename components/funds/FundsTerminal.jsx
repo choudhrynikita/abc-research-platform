@@ -166,6 +166,7 @@ export default function FundsTerminal() {
   const etfs = data?.etfs || [];
   const featured = data?.featured || [];
   const summary = data?.executiveSummary;
+  const metrics = data?.analystMetrics;
   const playbook = data?.strategies || [];
   const kindFilter = tab === "etf" || tab === "playbook" || tab === "funds" ? null : tab;
   const filteredFeatured = useMemo(() => {
@@ -218,6 +219,11 @@ export default function FundsTerminal() {
             <span className="data-pill">NAV {summary?.navDate || "—"}</span>
           </div>
         </div>
+        {metrics ? (
+          <p className="panel-sub">
+            TER {metrics.expenseRatio} · Tracking error {metrics.trackingError} · CAGR 1Y/3Y/5Y {metrics.rollingCagr?.y1}/{metrics.rollingCagr?.y3}/{metrics.rollingCagr?.y5} · Max drawdown {metrics.maxDrawdown} · Sharpe {metrics.sharpe}. {metrics.reason}
+          </p>
+        ) : null}
         <div className="strategy-exec-grid">
           <div>
             <small>Nifty BeES</small>

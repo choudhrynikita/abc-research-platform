@@ -298,8 +298,10 @@ export default function StrategyCard({ strategy, marketContext, selected, onSele
           value={formatRr(strategy)}
         />
       </div>
-
-      <ConfidenceGauge score={strategy.confidenceScore} factors={strategy.confidenceFactors} />
+      <p className="panel-sub">
+        NSE lot {lot != null ? lot : "Unavailable"} · SPAN + exposure margin: Unavailable · IV percentile: {strategy.ivPercentile ?? "Unavailable"}
+        {strategy.chainStale ? " · STALE CHAIN" : ""}
+      </p>
 
       <PositioningStrip pos={strategy.positioning} />
 

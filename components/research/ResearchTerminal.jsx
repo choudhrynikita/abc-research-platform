@@ -247,6 +247,29 @@ export default function ResearchTerminal() {
               dataSources={data.dataSources}
             />
 
+            <section className="glass-card research-section">
+              <h3>Earnings quality and ownership</h3>
+              <p className="panel-sub">Only figures present in the statement or shareholding feed. Missing fields stay Unavailable.</p>
+              <div className="strategy-exec-grid">
+                <div><small>CFO / PAT</small><strong>{data.earningsQuality?.display || "Unavailable"}</strong></div>
+                <div><small>Promoter holding</small><strong>{data.ownership?.promoterHolding != null ? `${data.ownership.promoterHolding}%` : "Unavailable"}</strong></div>
+                <div><small>Promoter pledge</small><strong>{data.ownership?.promoterPledgeDisplay || "Unavailable"}</strong></div>
+                <div><small>FII QoQ</small><strong>{data.ownership?.fiiQoq || "Unavailable"}</strong></div>
+                <div><small>DII QoQ</small><strong>{data.ownership?.diiQoq || "Unavailable"}</strong></div>
+                <div><small>5Y median P/E</small><strong>{data.valuationBand?.display || "Unavailable"}</strong></div>
+              </div>
+              {data.ownership?.reason ? <p className="panel-sub">{data.ownership.reason}</p> : null}
+              {Array.isArray(data.peerValuation) && data.peerValuation.length > 0 ? (
+                <div className="desk-lines">
+                  {data.peerValuation.map((peer) => (
+                    <p key={peer.symbol}>
+                      {peer.symbol}: P/E {peer.pe ?? "Unavailable"} · P/B {peer.pb ?? "Unavailable"} · EV/EBITDA {peer.evEbitda ?? "Unavailable"} · ROE {peer.roe ?? "Unavailable"} · D/E {peer.debtToEquity ?? "Unavailable"}
+                    </p>
+                  ))}
+                </div>
+              ) : <p className="panel-sub">Peer valuation table: Unavailable</p>}
+            </section>
+
             <div id="section-charts">
               <ResearchCharts symbol={data.chartSymbol} technicals={data.technicalAnalysis} />
             </div>

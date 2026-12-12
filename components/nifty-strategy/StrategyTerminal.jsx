@@ -59,11 +59,12 @@ function ExecutiveSummary({ summary, refreshedAt, chainStatus, marketStatus }) {
           <strong>{summary.vix != null ? summary.vix.toFixed(2) : "—"}</strong>
         </div>
         <div>
-          <small>Put–Call Ratio</small>
+          <small>Put–Call Ratio {summary.chainStale ? "· STALE CHAIN" : ""}</small>
           <strong>{summary.putCallRatio ?? "—"}</strong>
+          {summary.chainWarning ? <span className="ctx-sub">{summary.chainWarning}{summary.chainAsOf ? ` · ${new Date(summary.chainAsOf).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST` : ""}</span> : null}
         </div>
         <div>
-          <small>Max Pain</small>
+          <small>Max Pain {summary.chainStale ? "· STALE CHAIN" : ""}</small>
           <strong>{summary.maxPain?.toLocaleString() ?? "—"}</strong>
         </div>
         <div>

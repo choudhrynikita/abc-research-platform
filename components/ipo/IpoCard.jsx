@@ -56,6 +56,11 @@ export default function IpoCard({ ipo, onSelect, selected }) {
         <Fact label="Lot" value={ipo.lotSize != null ? Number(ipo.lotSize).toLocaleString("en-IN") : "Awaiting NSE data"} />
         <Fact label="Min. investment" value={displayAmount(ipo.minInvestment) || "Awaiting NSE data"} />
         <Fact label="Issue size" value={ipo.issueSize} />
+        <Fact label="Fresh issue" value={ipo.freshIssuePct != null ? `${ipo.freshIssuePct}%` : ipo.freshLabel} />
+        <Fact label="OFS" value={ipo.ofsPct != null ? `${ipo.ofsPct}%` : ipo.ofsLabel} />
+        <Fact label="QIB" value={fmtSub(ipo.subscription?.qib)} />
+        <Fact label="NII" value={fmtSub(ipo.subscription?.nii) || fmtSub(ipo.subscription?.hni)} />
+        <Fact label="RII" value={fmtSub(ipo.subscription?.retail)} />
         <Fact label="Open" value={ipo.openDate} />
         <Fact label="Close" value={ipo.closeDate} />
         <Fact label="Subscription" value={sub} />
