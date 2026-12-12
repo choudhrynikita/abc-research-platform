@@ -11,7 +11,7 @@ function IndexTile({ item }) {
     <div className="idx-tile glass-card">
       <span className="idx-label">{item.label}</span>
       <strong className="idx-price">
-        <MetricValue value={item.price} type="price" />
+        <MetricValue value={item.price} type="number" decimals={2} label={item.label || "Index"} />
       </strong>
       <span className={`idx-chg ${cls}`}>
         {chg != null ? `${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%` : "—"}
@@ -30,20 +30,7 @@ export default function MarketOverviewBar({ data }) {
         <IndexTile item={indices.nifty50} />
         <IndexTile item={indices.banknifty} />
         <IndexTile item={indices.finnifty} />
-        {/* VIX is an index level, not a rupee price — avoid ₹ prefix */}
-        {indices.vix && (
-          <div className="idx-tile glass-card">
-            <span className="idx-label">{indices.vix.label || "India VIX"}</span>
-            <strong className="idx-price">
-              <MetricValue value={indices.vix.price} type="number" decimals={2} />
-            </strong>
-            <span className={`idx-chg ${indices.vix.changePercent == null ? "" : indices.vix.changePercent >= 0 ? "up" : "down"}`}>
-              {indices.vix.changePercent != null
-                ? `${indices.vix.changePercent >= 0 ? "+" : ""}${indices.vix.changePercent.toFixed(2)}%`
-                : "—"}
-            </span>
-          </div>
-        )}
+        <IndexTile item={indices.vix} />
       </div>
       {breadth && (
         <div className="breadth-strip glass-card">

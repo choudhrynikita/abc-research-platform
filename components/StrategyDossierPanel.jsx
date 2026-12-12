@@ -279,6 +279,11 @@ export default function StrategyDossierPanel({
       </ExpandSection>
 
       <ExpandSection title="Rule-based backtest" defaultOpen>
+        <p className="stale-banner">
+          <strong>{bt?.studyLabel || "UNPROVEN / Study only"}</strong>
+          {" "}
+          {bt?.walkForward?.reason || "Walk-forward out-of-sample stats are not computed."}
+        </p>
         {bt?.available === true ? (
           <div className="backtest-stats">
             <div className="dossier-grid stats-grid">
@@ -311,10 +316,26 @@ export default function StrategyDossierPanel({
                 </strong>
               </div>
               <div>
-                <small>Profit factor</small>
+                <small>Profit factor (in-sample)</small>
                 <strong>
                   {bt.profitFactor != null ? bt.profitFactor : DATA_UNAVAILABLE}
                 </strong>
+              </div>
+              <div>
+                <small>OOS trades</small>
+                <strong>{bt.walkForward?.oosTrades ?? "Not computed"}</strong>
+              </div>
+              <div>
+                <small>OOS profit factor</small>
+                <strong>{bt.walkForward?.available ? bt.walkForward.profitFactor : "Not computed"}</strong>
+              </div>
+              <div>
+                <small>p-value vs random</small>
+                <strong>{bt.walkForward?.pValueVsRandom ?? "Not computed"}</strong>
+              </div>
+              <div>
+                <small>vs Nifty 50 TRI</small>
+                <strong>{bt.walkForward?.vsNifty50Tri ?? "Not computed"}</strong>
               </div>
               <div>
                 <small>Sharpe</small>

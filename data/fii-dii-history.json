@@ -1,5 +1,16 @@
 [
   {
+    "date": "11-Dec-2026",
+    "fiiNet": -444.45,
+    "diiNet": 1272.32,
+    "fiiBuy": 13120.61,
+    "fiiSell": 13565.06,
+    "diiBuy": 15314.1,
+    "diiSell": 14041.78,
+    "recordedAt": "2026-12-12T15:49:55.119Z",
+    "source": "NSE India fiidiiTradeReact API"
+  },
+  {
     "date": "14-Aug-2026",
     "fiiNet": 508.12,
     "diiNet": 356.4,

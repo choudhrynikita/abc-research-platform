@@ -6,9 +6,10 @@ import IpoDetailView from "./IpoDetailView";
 import TerminalExport from "../TerminalExport";
 
 const TABS = [
-  { id: "open", label: "Open" },
-  { id: "upcoming", label: "Upcoming" },
-  { id: "listed", label: "Listed (30D)" },
+  { id: "open", label: "Open equity" },
+  { id: "upcoming", label: "Upcoming equity" },
+  { id: "listed", label: "Listed equity" },
+  { id: "debt", label: "Debt / NCD" },
 ];
 
 export default function IpoTerminal() {
@@ -110,9 +111,10 @@ export default function IpoTerminal() {
           </div>
         </div>
         <div className="ipo-count-strip">
-          <div className="ipo-kv"><small>Open</small><strong>{counts.open ?? 0}</strong></div>
+          <div className="ipo-kv"><small>Open equity</small><strong>{counts.open ?? 0}</strong></div>
           <div className="ipo-kv"><small>Upcoming</small><strong>{counts.upcoming ?? 0}</strong></div>
           <div className="ipo-kv"><small>Listed 30D</small><strong>{counts.listed ?? 0}</strong></div>
+          <div className="ipo-kv"><small>Debt / NCD</small><strong>{counts.debt ?? 0}</strong></div>
           <div className="ipo-kv ipo-updated">
             <small>Updated</small>
             <strong>{dashboard?.refreshedAt ? new Date(dashboard.refreshedAt).toLocaleString() : "Not published by NSE"}</strong>

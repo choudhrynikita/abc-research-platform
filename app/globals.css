@@ -10359,3 +10359,41 @@ html {
   .strategy-pos-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fund-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.stale-banner {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--yellow);
+  background: var(--yellow-soft);
+  border-radius: var(--radius);
+  color: var(--text);
+}
+.stale-banner p { margin: 4px 0 0; }
+.command-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.command-card small { color: var(--text-muted); display: block; }
+.command-card strong { display: block; font-size: 1.35rem; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.command-card p { margin: 4px 0; }
+.command-sub { color: var(--text-muted); font-size: 0.82rem; }
+.command-alerts { margin: 0 0 14px; padding-left: 1.1rem; }
+.command-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+.command-form label { display: grid; gap: 4px; font-size: 0.78rem; color: var(--text-muted); }
+.command-form input, .command-form select {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  padding: 0 10px;
+}
+.command-size { margin-top: 12px; }
+

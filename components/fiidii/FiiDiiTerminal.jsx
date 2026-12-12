@@ -165,6 +165,15 @@ export default function FiiDiiTerminal() {
         </div>
       </header>
 
+      {data.freshness?.stale && (
+        <div className="stale-banner" role="status">
+          <strong>STALE DATA</strong>
+          <p>
+            Cached session {data.freshness.cachedSessionDate || data.sessionDate || "undated"}. Expected session {data.freshness.expectedSessionDate}. This tape is not the current trading day.
+          </p>
+        </div>
+      )}
+
       <p className="fiidii-meta">
         Session: <strong>{data.sessionDate || DATA_UNAVAILABLE}</strong>
         {" · "}

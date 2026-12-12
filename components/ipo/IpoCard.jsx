@@ -52,16 +52,23 @@ export default function IpoCard({ ipo, onSelect, selected }) {
       </header>
 
       <div className="ipo-facts">
-        <Fact label="Price band" value={ipo.priceBand} />
-        <Fact label="Lot" value={ipo.lotSize != null ? Number(ipo.lotSize).toLocaleString("en-IN") : null} />
-        <Fact label="Min. investment" value={displayAmount(ipo.minInvestment)} />
+        <Fact label="Price band" value={ipo.priceBand || "Awaiting NSE data"} />
+        <Fact label="Lot" value={ipo.lotSize != null ? Number(ipo.lotSize).toLocaleString("en-IN") : "Awaiting NSE data"} />
+        <Fact label="Min. investment" value={displayAmount(ipo.minInvestment) || "Awaiting NSE data"} />
         <Fact label="Issue size" value={ipo.issueSize} />
         <Fact label="Open" value={ipo.openDate} />
         <Fact label="Close" value={ipo.closeDate} />
         <Fact label="Subscription" value={sub} />
         <Fact label="Listing" value={ipo.listingDate} secondary />
-        <Fact label="Industry" value={ipo.industry} secondary />
+        <Fact label="Industry" value={ipo.industry || ipo.sector || "Awaiting NSE data"} secondary />
       </div>
+      {ipo.smeMinLotWarning ? <p className="universe-note">{ipo.smeMinLotWarning}</p> : null}
+      {ipo.listedPerformance?.scorecard && (
+        <div className="ipo-listed-strip">
+          <span>30d close-to-close: <strong>{ipo.listedPerformance.scorecard.d30?.available ? `${ipo.listedPerformance.scorecard.d30.value}%` : ipo.listedPerformance.scorecard.d30?.reason || "Window not complete"}</strong></span>
+          <span>90d close-to-close: <strong>{ipo.listedPerformance.scorecard.d90?.available ? `${ipo.listedPerformance.scorecard.d90.value}%` : ipo.listedPerformance.scorecard.d90?.reason || "Window not complete"}</strong></span>
+        </div>
+      )}
 
       {ipo.listedPerformance?.listingGainLoss?.available && (
         <div className="ipo-listed-strip">

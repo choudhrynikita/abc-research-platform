@@ -7,9 +7,10 @@ const { NAV_GROUPS, NAV_HREFS, SIDEBAR_LAYOUT, isActivePath } = require("../lib/
 const CSS_PATH = path.join(__dirname, "..", "app", "globals.css");
 
 describe("nav-config", () => {
-  it("exposes eleven primary modules, including Mutual Funds & ETFs and Commodities", () => {
-    assert.equal(NAV_HREFS.length, 11);
+  it("exposes twelve primary modules, including the command center", () => {
+    assert.equal(NAV_HREFS.length, 12);
     assert.deepEqual(NAV_HREFS, [
+      "/",
       "/nifty500",
       "/news",
       "/fiidii",

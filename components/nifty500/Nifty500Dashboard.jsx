@@ -141,7 +141,15 @@ export default function Nifty500Dashboard() {
           <p className="terminal-eyebrow">Institutional Equity Research</p>
           <h2>{data?.title}</h2>
           <p className="terminal-sub">{data?.subtitle}</p>
-          {data?.universe?.note && <p className="universe-note">{data.universe.note}</p>}
+          {data?.universe && (
+            <p className="universe-note" role="status">
+              Screened {data.universe.screened ?? "—"} / {data.universe.totalConstituents ?? "—"}
+              {data.universe.screenMode === "fast"
+                ? ". Fast mode is on, so the rest of the book is excluded from this ranking."
+                : "."}
+              {data.universe.note ? ` ${data.universe.note}` : ""}
+            </p>
+          )}
         </div>
         <div className="terminal-hero-actions">
           <button className="btn btn-secondary btn-sm" type="button" onClick={load}>
