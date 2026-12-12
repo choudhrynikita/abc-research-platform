@@ -14,8 +14,7 @@ concurrency:
 jobs:
   quality:
     name: Lint · Test · Build · Smoke
-    # ubuntu-latest is 26.04. Playwright 1.52 cannot install Chromium there.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 25
 
     steps:
